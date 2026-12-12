@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Roblox Gift for Lina 🐰💖</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka for cute rounded headings & Inter for clean UI -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti for celebration -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cute: ['Fredoka', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        bunnyPink: {
+                            50: '#fff5f8',
+                            100: '#ffe4ee',
+                            200: '#ffc9de',
+                            300: '#ff9ec3',
+                            400: '#ff66a1',
+                            500: '#f53680',
+                            600: '#dc1862',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 4s ease-in-out infinite',
+                        'float-delayed': 'float 4.5s ease-in-out 1.5s infinite',
+                        'wiggle': 'wiggle 2.5s ease-in-out infinite',
+                        'pulse-soft': 'pulseSoft 2s infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+                            '50%': { transform: 'translateY(-10px) rotate(3deg)' },
+                        },
+                        wiggle: {
+                            '0%, 100%': { transform: 'rotate(-4deg)' },
+                            '50%': { transform: 'rotate(4deg)' },
+                        },
+                        pulseSoft: {
+                            '0%, 100%': { transform: 'scale(1)' },
+                            '50%': { transform: 'scale(1.03)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom subtle polka-dot & gradient background */
+        body {
+            background-color: #fff5f8;
+            background-image: 
+                radial-gradient(#ffc9de 1.5px, transparent 1.5px),
+                radial-gradient(#ffe4ee 1.5px, #fff5f8 1.5px);
+            background-size: 36px 36px;
+            background-position: 0 0, 18px 18px;
+        }
+
+        /* Realistic Holographic Foil Effect on the Card */
+        .holo-card {
+            background: linear-gradient(135deg, #ffffff 0%, #fff0f6 45%, #ffe0ec 100%);
+            box-shadow: 
+                0 20px 45px -10px rgba(245, 54, 128, 0.25),
+                0 0 0 1px rgba(255, 158, 195, 0.5),
+                inset 0 2px 4px rgba(255, 255, 255, 0.9);
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+        }
+
+        .holo-shimmer {
+            background: linear-gradient(
+                115deg,
+                transparent 20%,
+                rgba(255, 255, 255, 0.65) 45%,
+                rgba(255, 182, 213, 0.35) 50%,
+                transparent 80%
+            );
+            background-size: 200% 200%;
+            animation: shimmer 6s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 150% 0%; }
+            50% { background-position: -50% 0%; }
+            100% { background-position: 150% 0%; }
+        }
+
+        /* Scratch canvas styling */
+        #scratch-canvas {
+            touch-action: none;
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="%23ff66a1" stroke="%23ffffff" stroke-width="2"><circle cx="12" cy="12" r="9"/></svg>') 14 14, pointer;
+        }
+
+        /* Classic Roblox Tilted Square Logo */
+        .roblox-tilt {
+            transform: rotate(15deg);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-4 sm:p-6 text-slate-800 relative overflow-x-hidden selection:bg-bunnyPink-200 selection:text-bunnyPink-600">
+
+    <!-- Floating Background Cute Elements -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0 opacity-60">
+        <!-- Top Left Carrot & Sparkle -->
+        <svg class="w-12 h-12 text-bunnyPink-300 absolute top-8 left-6 sm:left-16 animate-float" viewBox="0 0 64 64" fill="currentColor">
+            <path d="M32 8l4 14 14 4-14 4-4 14-4-14-14-4 14-4z"/>
+        </svg>
+        <!-- Bottom Right Heart -->
+        <svg class="w-14 h-14 text-bunnyPink-200 absolute bottom-10 right-8 sm:right-20 animate-float-delayed" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+        <!-- Top Right Mini Bunny Silhouette -->
+        <svg class="w-16 h-16 text-bunnyPink-200 absolute top-14 right-10 sm:right-24 animate-wiggle" viewBox="0 0 64 64" fill="currentColor">
+            <ellipse cx="24" cy="18" rx="5" ry="14" transform="rotate(-10 24 18)"/>
+            <ellipse cx="40" cy="18" rx="5" ry="14" transform="rotate(10 40 18)"/>
+            <circle cx="32" cy="38" r="14"/>
+        </svg>
+    </div>
+
+    <!-- Top Action Bar (Customize Button for Sender) -->
+    <header class="w-full max-w-lg flex items-center justify-between mb-4 z-10">
+        <div class="flex items-center gap-2 bg-white/80 backdrop-blur-sm px-3.5 py-1.5 rounded-full border border-bunnyPink-200 shadow-sm">
+            <span class="w-2.5 h-2.5 rounded-full bg-bunnyPink-400 animate-pulse"></span>
+            <span class="text-xs font-semibold text-bunnyPink-600 tracking-wide uppercase">Official Gift Drop</span>
+        </div>
+
+        <button onclick="openEditModal()" class="flex items-center gap-1.5 bg-white hover:bg-bunnyPink-50 text-slate-700 hover:text-bunnyPink-600 text-xs font-semibold px-3.5 py-2 rounded-full border border-bunnyPink-200 shadow-sm transition-all active:scale-95" title="Edit real gift card code or message">
+            <svg class="w-3.5 h-3.5 text-bunnyPink-500" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10"/>
+            </svg>
+            <span>Customize Code</span>
+        </button>
+    </header>
+
+    <!-- Main Container -->
+    <main class="w-full max-w-lg z-10 space-y-5">
+
+        <!-- Greeting Header -->
+        <div class="text-center space-y-1">
+            <h1 class="font-cute text-3xl sm:text-4xl font-bold text-slate-800 tracking-tight">
+                For <span class="text-bunnyPink-500 underline decoration-bunnyPink-300 decoration-wavy decoration-2 underline-offset-4">Lina</span> 🐰✨
+            </h1>
+            <p class="text-sm sm:text-base text-slate-500 font-medium">
+                A special Robux treat for our <span class="text-bunnyPink-600 font-semibold">Bunny</span> adventures!
+            </p>
+        </div>
+
+        <!-- DIGITAL ROBLOX GIFT CARD -->
+        <div id="gift-card" class="holo-card relative rounded-3xl p-5 sm:p-7 overflow-hidden select-none">
+            <!-- Shimmer overlay -->
+            <div class="holo-shimmer absolute inset-0 pointer-events-none"></div>
+
+            <!-- Decorative Top Right Corner Ribbon -->
+            <div class="absolute -top-8 -right-8 w-28 h-28 bg-bunnyPink-200/50 rounded-full blur-xl pointer-events-none"></div>
+
+            <!-- Card Top Row: Roblox Branding + Value Badge -->
+            <div class="relative flex items-center justify-between mb-5">
+                <!-- Classic Roblox Style Logo -->
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 bg-slate-900 rounded-lg flex items-center justify-center shadow-md roblox-tilt">
+                        <div class="w-3.5 h-3.5 bg-white rounded-[2px]"></div>
+                    </div>
+                    <div>
+                        <span class="font-cute font-bold text-xl tracking-wider text-slate-900 uppercase block leading-none">ROBLOX</span>
+                        <span class="text-[10px] font-bold tracking-widest text-bunnyPink-500 uppercase">Bunny Edition</span>
+                    </div>
+                </div>
+
+                <!-- Amount / Edition Pill -->
+                <div class="flex items-center gap-1.5 bg-slate-900 text-white px-3.5 py-1.5 rounded-2xl shadow-sm">
+                    <!-- Robux Hexagon Icon -->
+                    <svg class="w-4 h-4 text-bunnyPink-300" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2L3.5 6.9v10.2L12 22l8.5-4.9V6.9L12 2zm0 3.2l5.7 3.3v6.9L12 18.8l-5.7-3.4V8.5L12 5.2zm-2.5 4.3v5h5v-5h-5z"/>
+                    </svg>
+                    <span id="card-amount-display" class="font-cute font-semibold text-sm tracking-wide">GIFT CARD</span>
+                </div>
+            </div>
+
+            <!-- Card Center: Cute Bunny Mascot Illustration & Recipient Banner -->
+            <div class="relative bg-white/85 backdrop-blur-md rounded-2xl p-4 border border-bunnyPink-100 shadow-inner flex items-center gap-4 mb-5">
+                <!-- Custom Inline SVG Cute Bunny Character -->
+                <div class="w-20 h-20 sm:w-24 sm:h-24 shrink-0 bg-gradient-to-b from-bunnyPink-100 to-bunnyPink-200 rounded-2xl flex items-center justify-center relative overflow-hidden border border-bunnyPink-200 shadow-sm">
+                    <svg class="w-20 h-20 animate-wiggle" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Left Ear -->
+                        <ellipse cx="44" cy="34" rx="10" ry="26" transform="rotate(-10 44 34)" fill="#FFFFFF" stroke="#FF9EC3" stroke-width="3"/>
+                        <ellipse cx="44" cy="35" rx="5" ry="18" transform="rotate(-10 44 35)" fill="#FFC9DE"/>
+                        <!-- Right Ear -->
+                        <ellipse cx="76" cy="34" rx="10" ry="26" transform="rotate(10 76 34)" fill="#FFFFFF" stroke="#FF9EC3" stroke-width="3"/>
+                        <ellipse cx="76" cy="35" rx="5" ry="18" transform="rotate(10 76 35)" fill="#FFC9DE"/>
+                        <!-- Cute Pink Bow on Ear -->
+                        <path d="M78 24 L88 18 L86 28 Z" fill="#F53680"/>
+                        <path d="M78 24 L70 15 L68 25 Z" fill="#F53680"/>
+                        <circle cx="78" cy="24" r="3" fill="#FFE4EE"/>
+                        <!-- Bunny Head -->
+                        <ellipse cx="60" cy="74" rx="32" ry="26" fill="#FFFFFF" stroke="#FF9EC3" stroke-width="3"/>
+                        <!-- Rosy Cheeks -->
+                        <ellipse cx="41" cy="78" rx="6" ry="3.5" fill="#FF9EC3" opacity="0.7"/>
+                        <ellipse cx="79" cy="78" rx="6" ry="3.5" fill="#FF9EC3" opacity="0.7"/>
+                        <!-- Eyes -->
+                        <circle cx="47" cy="70" r="4" fill="#334155"/>
+                        <circle cx="48.5" cy="68.5" r="1.5" fill="#FFFFFF"/>
+                        <circle cx="73" cy="70" r="4" fill="#334155"/>
+                        <circle cx="74.5" cy="68.5" r="1.5" fill="#FFFFFF"/>
+                        <!-- Cute Nose & Mouth -->
+                        <path d="M57 76 Q60 79 63 76" fill="#FF66A1"/>
+                        <path d="M55 81 Q60 85 60 80 Q60 85 65 81" stroke="#334155" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+                        <!-- Little Paws holding a heart -->
+                        <path d="M60 98 C60 98 51 91 51 86 C51 83 54 81 56.5 81 C58.5 81 60 82.5 60 82.5 C60 82.5 61.5 81 63.5 81 C66 81 69 83 69 86 C69 91 60 98 60 98 Z" fill="#F53680"/>
+                    </svg>
+                </div>
+
+                <!-- Card Text Details -->
+                <div class="flex-1 min-w-0">
+                    <div class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-bunnyPink-100 text-bunnyPink-600 text-[11px] font-bold uppercase tracking-wider mb-1">
+                        <span>VIP Player</span>
+                        <span>•</span>
+                        <span>Bunny</span>
+                    </div>
+                    <h2 class="font-cute text-xl sm:text-2xl font-bold text-slate-800 truncate">
+                        Lina's Robux Stash
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-500 leading-snug mt-0.5">
+                        Redeemable for Robux, cute bunny ears & outfits in <strong class="text-slate-700">Bunny</strong>!
+                    </p>
+                </div>
+            </div>
+
+            <!-- INTERACTIVE SCRATCH / CLICK TO REVEAL PIN SECTION -->
+            <div class="relative space-y-2">
+                <div class="flex items-center justify-between px-1">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+                        <svg class="w-3.5 h-3.5 text-bunnyPink-500" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"/>
+                        </svg>
+                        Secret Gift Card PIN
+                    </span>
+                    <button id="instant-reveal-btn" onclick="revealCodeInstantly()" class="text-xs font-semibold text-bunnyPink-600 hover:text-bunnyPink-500 underline underline-offset-2 transition">
+                        Tap to reveal
+                    </button>
+                </div>
+
+                <!-- Code Box Container -->
+                <div id="code-container" class="relative h-16 sm:h-20 w-full rounded-2xl bg-slate-900 border-2 border-bunnyPink-300 shadow-inner overflow-hidden flex items-center justify-center">
+                    
+                    <!-- Hidden Code Underneath -->
+                    <div class="flex items-center justify-between w-full px-4 sm:px-5">
+                        <span id="gift-code-text" class="font-mono text-base sm:text-xl font-bold tracking-wider text-bunnyPink-200 select-all truncate">
+                            💌 ask me for the secret code 💌
+                        </span>
+                        <button id="copy-btn" onclick="copyGiftCode()" class="ml-2 shrink-0 flex items-center gap-1.5 bg-bunnyPink-500 hover:bg-bunnyPink-400 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl shadow-md transition active:scale-95">
+                            <svg id="copy-icon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                            </svg>
+                            <span id="copy-btn-text">Copy</span>
+                        </button>
+                    </div>
+
+                    <!-- Interactive Scratch-Off Canvas Layer -->
+                    <canvas id="scratch-canvas" class="absolute inset-0 w-full h-full rounded-xl transition-opacity duration-500"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sweet Personalized Note Card -->
+        <div class="bg-white/90 backdrop-blur-md rounded-3xl p-5 sm:p-6 border border-bunnyPink-200 shadow-lg shadow-bunnyPink-500/5 relative">
+            <div class="flex items-start gap-3.5">
+                <div class="w-10 h-10 rounded-2xl bg-bunnyPink-100 text-bunnyPink-500 flex items-center justify-center shrink-0 mt-0.5">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                </div>
+                <div class="space-y-1.5 flex-1">
+                    <h3 class="font-cute font-bold text-lg text-slate-800">A Little Note for You 💌</h3>
+                    <p id="personal-note-display" class="text-sm text-slate-600 leading-relaxed">
+                        Hey Lina! Here's a little surprise so you can spoil your avatar and get the cutest items when we play <span class="font-semibold text-bunnyPink-600">Bunny</span> together. Thanks for always being my favorite player two! 💕🐰
+                    </p>
+                </div>
+            </div>
+
+            <!-- Action Footer inside Note -->
+            <div class="mt-5 pt-4 border-t border-bunnyPink-100 flex flex-wrap items-center justify-between gap-3">
+                <a href="https://www.roblox.com/redeem" target="_blank" rel="noopener noreferrer" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm transition active:scale-95">
+                    <span>Redeem on Roblox.com</span>
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/>
+                    </svg>
+                </a>
+
+                <button onclick="resetScratchCard()" class="text-xs font-medium text-slate-400 hover:text-bunnyPink-500 transition px-2 py-1">
+                    ↻ Re-cover Scratch Layer
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Toast Notification Banner (Replaces alert()) -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-20 opacity-0 pointer-events-none transition-all duration-300 z-50 bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 border border-bunnyPink-400/30">
+        <span class="text-lg">🐰</span>
+        <span id="toast-message" class="text-sm font-medium">Copied to clipboard!</span>
+    </div>
+
+    <!-- CUSTOMIZE GIFT CARD MODAL (For Sender to paste real code before sending) -->
+    <div id="edit-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl w-full max-w-md p-6 border border-bunnyPink-200 shadow-2xl space-y-4 transform transition-all">
+            <div class="flex items-center justify-between">
+                <h3 class="font-cute text-xl font-bold text-slate-800 flex items-center gap-2">
+                    <span>Customize Lina's Card</span>
+                    <span>🎀</span>
+                </h3>
+                <button onclick="closeEditModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-bunnyPink-100 text-slate-500 hover:text-bunnyPink-600 flex items-center justify-center transition">
+                    ✕
+                </button>
+            </div>
+
+            <p class="text-xs text-slate-500">
+                Paste your real Roblox gift card PIN below, customize the amount or love note, and click Save before recording or sharing!
+            </p>
+
+            <div class="space-y-3">
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Roblox Gift Card Code / PIN</label>
+                    <input id="input-code" type="text" value="💌 ask me for the secret code 💌" placeholder="e.g. 💌 ask me for the secret code 💌" class="w-full font-mono text-sm px-3.5 py-2.5 rounded-xl border border-bunnyPink-200 focus:outline-none focus:ring-2 focus:ring-bunnyPink-400 bg-bunnyPink-50/40 text-slate-800">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Card Badge / Robux Amount</label>
+                    <input id="input-amount" type="text" placeholder="e.g. 800 ROBUX or $10 CARD" class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-bunnyPink-200 focus:outline-none focus:ring-2 focus:ring-bunnyPink-400 bg-bunnyPink-50/40 text-slate-800">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Sweet Note for Lina</label>
+                    <textarea id="input-note" rows="3" class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-bunnyPink-200 focus:outline-none focus:ring-2 focus:ring-bunnyPink-400 bg-bunnyPink-50/40 text-slate-800"></textarea>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-end gap-2 pt-2">
+                <button onclick="closeEditModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-500 hover:bg-slate-100 transition">
+                    Cancel
+                </button>
+                <button onclick="saveCustomization()" class="px-5 py-2.5 rounded-xl text-xs font-bold bg-bunnyPink-500 hover:bg-bunnyPink-600 text-white shadow-md shadow-bunnyPink-500/25 transition active:scale-95">
+                    Save & Re-Wrap Card ✨
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // State variables
+        let isRevealed = false;
+        let isDrawing = false;
+        const canvas = document.getElementById('scratch-canvas');
+        const ctx = canvas.getContext('2d');
+        const container = document.getElementById('code-container');
+
+        // Initialize Scratch Canvas
+        function initScratchCanvas() {
+            isRevealed = false;
+            canvas.style.opacity = '1';
+            canvas.style.pointerEvents = 'auto';
+            document.getElementById('instant-reveal-btn').classList.remove('hidden');
+
+            // Match canvas internal resolution to display size
+            const rect = container.getBoundingClientRect();
+            const dpr = window.devicePixelRatio || 1;
+            canvas.width = rect.width * dpr;
+            canvas.height = rect.height * dpr;
+            ctx.scale(dpr, dpr);
+
+            // Reset composite operation
+            ctx.globalCompositeOperation = 'source-over';
+
+            // Cute pastel pink gradient scratch foil
+            const grad = ctx.createLinearGradient(0, 0, rect.width, rect.height);
+            grad.addColorStop(0, '#ff85b3');
+            grad.addColorStop(0.5, '#ff5c99');
+            grad.addColorStop(1, '#ff85b3');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, rect.width, rect.height);
+
+            // Subtle decorative diagonal stripes on scratch foil
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
+            ctx.lineWidth = 6;
+            for (let i = -rect.height; i < rect.width + rect.height; i += 22) {
+                ctx.beginPath();
+                ctx.moveTo(i, 0);
+                ctx.lineTo(i + rect.height, rect.height);
+                ctx.stroke();
+            }
+
+            // Prompt Text on the scratch foil
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '700 15px "Fredoka", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('✨ SCRATCH HERE TO REVEAL CODE 🐰 ✨', rect.width / 2, rect.height / 2);
+        }
+
+        // Scratching mechanics
+        function getPointerPos(e) {
+            const rect = canvas.getBoundingClientRect();
+            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            return {
+                x: clientX - rect.left,
+                y: clientY - rect.top
+            };
+        }
+
+        function scratch(e) {
+            if (!isDrawing || isRevealed) return;
+            e.preventDefault();
+            const pos = getPointerPos(e);
+
+            ctx.globalCompositeOperation = 'destination-out';
+            ctx.beginPath();
+            ctx.arc(pos.x, pos.y, 22, 0, Math.PI * 2);
+            ctx.fill();
+
+            checkScratchPercentage();
+        }
+
+        function checkScratchPercentage() {
+            if (isRevealed) return;
+            const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+            const pixels = imageData.data;
+            let transparentPixels = 0;
+
+            // Sample every 16th pixel for fast mobile performance
+            for (let i = 3; i < pixels.length; i += 64) {
+                if (pixels[i] === 0) {
+                    transparentPixels++;
+                }
+            }
+
+            const totalSampled = pixels.length / 64;
+            if (transparentPixels / totalSampled > 0.42) {
+                revealCodeInstantly();
+            }
+        }
+
+        // Reveal animation + Confetti celebration
+        function revealCodeInstantly() {
+            if (isRevealed) return;
+            isRevealed = true;
+            canvas.style.opacity = '0';
+            canvas.style.pointerEvents = 'none';
+            document.getElementById('instant-reveal-btn').classList.add('hidden');
+            triggerBunnyConfetti();
+        }
+
+        function resetScratchCard() {
+            initScratchCanvas();
+            showToast('Card re-wrapped for Lina! 🎀');
+        }
+
+        // Celebratory Pastel Pink & Gold Confetti
+        function triggerBunnyConfetti() {
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 80,
+                    spread: 70,
+                    origin: { y: 0.6 },
+                    colors: ['#ff66a1', '#ffc9de', '#ffffff', '#f53680', '#fde047']
+                });
+            }
+        }
+
+        // Copy Code using fallback execCommand for iframe compatibility
+        function copyGiftCode() {
+            const codeText = document.getElementById('gift-code-text').innerText.trim();
+            const tempInput = document.createElement('textarea');
+            tempInput.value = codeText;
+            tempInput.style.position = 'fixed';
+            tempInput.style.opacity = '0';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+
+            try {
+                document.execCommand('copy');
+                const btnText = document.getElementById('copy-btn-text');
+                btnText.innerText = 'Copied!';
+                showToast('Copied code: ' + codeText + ' 💖');
+                setTimeout(() => {
+                    btnText.innerText = 'Copy';
+                }, 2200);
+            } catch (err) {
+                showToast('Please select and copy the code manually!');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // Toast helper
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').innerText = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // Customization Modal Handlers
+        function openEditModal() {
+            document.getElementById('input-code').value = document.getElementById('gift-code-text').innerText.trim();
+            document.getElementById('input-amount').value = document.getElementById('card-amount-display').innerText.trim();
+            document.getElementById('input-note').value = document.getElementById('personal-note-display').innerText.trim();
+
+            const modal = document.getElementById('edit-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeEditModal() {
+            const modal = document.getElementById('edit-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function saveCustomization() {
+            const newCode = document.getElementById('input-code').value.trim();
+            const newAmount = document.getElementById('input-amount').value.trim();
+            const newNote = document.getElementById('input-note').value.trim();
+
+            if (newCode) {
+                document.getElementById('gift-code-text').innerText = newCode;
+            }
+            if (newAmount) {
+                document.getElementById('card-amount-display').innerText = newAmount.toUpperCase();
+            }
+            if (newNote) {
+                document.getElementById('personal-note-display').innerText = newNote;
+            }
+
+            closeEditModal();
+            initScratchCanvas();
+            showToast('Updated & wrapped Lina’s gift card! 🐰✨');
+        }
+
+        // Pointer Event Listeners for Scratching
+        canvas.addEventListener('mousedown', (e) => { isDrawing = true; scratch(e); });
+        window.addEventListener('mouseup', () => { isDrawing = false; });
+        canvas.addEventListener('mousemove', scratch);
+
+        canvas.addEventListener('touchstart', (e) => { isDrawing = true; scratch(e); }, { passive: false });
+        window.addEventListener('touchend', () => { isDrawing = false; });
+        canvas.addEventListener('touchmove', scratch, { passive: false });
+
+        // Re-initialize canvas on load and resize (if still covered)
+        window.addEventListener('load', initScratchCanvas);
+        window.addEventListener('resize', () => {
+            if (!isRevealed) initScratchCanvas();
+        });
+    </script>
+</body>
+</html>
